@@ -5,6 +5,7 @@ import {
   Building2,
   LayoutDashboard,
   LogOut,
+  Mail,
   Radio,
   ScrollText,
   Users,
@@ -20,6 +21,7 @@ const NAV = [
   { to: '/firmalar', label: 'Firmalar', icon: Building2 },
   { to: '/canli', label: 'Canlı', icon: Radio },
   { to: '/aktivite', label: 'Aktivite', icon: Activity },
+  { to: '/eposta', label: 'E-posta', icon: Mail },
   { to: '/kayit', label: 'İşlem kaydı', icon: ScrollText },
 ]
 

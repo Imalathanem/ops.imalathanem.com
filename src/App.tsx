@@ -9,6 +9,7 @@ import { LoginPage } from '@/pages/LoginPage'
 import { OverviewPage } from '@/pages/OverviewPage'
 import { UsersPage } from '@/pages/UsersPage'
 import { OrganizationsPage } from '@/pages/OrganizationsPage'
+import { MailPage } from '@/pages/MailPage'
 import { LivePage } from '@/pages/LivePage'
 import { ActivityPage } from '@/pages/ActivityPage'
 import { AuditPage } from '@/pages/AuditPage'
@@ -57,6 +58,7 @@ export default function App() {
         <Route path="firmalar" element={<OrganizationsPage />} />
         <Route path="canli" element={<LivePage />} />
         <Route path="aktivite" element={<ActivityPage />} />
+        <Route path="eposta" element={<MailPage />} />
         <Route path="kayit" element={<AuditPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>

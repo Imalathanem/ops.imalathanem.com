@@ -35,6 +35,11 @@ export interface OpsOrganization {
   slug: string
   status: 'active' | 'disabled'
   createdAt: string
+  subscription: {
+    plan: 'paid' | 'trial' | 'free'
+    trialEndsAt: string
+    paidUntil: string | null
+  }
 }
 
 export interface Overview {
@@ -95,4 +100,57 @@ export interface OpsAuditItem {
   targetId: string | null
   summary: string
   ip: string
+}
+
+export type MailStatus =
+  | 'QUEUED'
+  | 'SENT'
+  | 'DEFERRED'
+  | 'DELIVERED'
+  | 'OPENED'
+  | 'BOUNCED'
+  | 'COMPLAINED'
+  | 'FAILED'
+  | 'SUPPRESSED'
+
+export interface MailListItem {
+  id: string
+  type: 'password-reset' | 'member-invitation'
+  to: string
+  subject: string
+  status: MailStatus
+  organizationId: string | null
+  organizationName: string | null
+  opens: { count: number; firstAt: string; lastAt: string } | null
+  createdAt: string
+  updatedAt: string
+}
+
+export interface MailEvent {
+  id: string
+  kind: MailStatus
+  at: string
+  detail?: string
+}
+
+export interface MailDetail extends MailListItem {
+  resendId: string | null
+  error: string | null
+  events: MailEvent[]
+  suppression: { id: string; reason: 'BOUNCE' | 'COMPLAINT'; createdAt: string } | null
+}
+
+export interface MailSummary {
+  since: string
+  total: number
+  byStatus: Partial<Record<MailStatus, number>>
+}
+
+export interface MailSuppression {
+  id: string
+  email: string
+  reason: 'BOUNCE' | 'COMPLAINT'
+  detail: string | null
+  mailMessageId: string | null
+  createdAt: string
 }
