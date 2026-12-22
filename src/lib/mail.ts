@@ -30,6 +30,7 @@ export const MAIL_STATUS_TONES: Record<MailStatus, Tone> = {
 export const MAIL_TYPE_LABELS: Record<MailListItem['type'], string> = {
   'password-reset': 'Şifre sıfırlama',
   'member-invitation': 'Ekip daveti',
+  'demo-request': 'Demo talebi',
 }
 
 export const SUPPRESSION_REASON_LABELS = {

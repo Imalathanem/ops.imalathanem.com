@@ -115,7 +115,7 @@ export type MailStatus =
 
 export interface MailListItem {
   id: string
-  type: 'password-reset' | 'member-invitation'
+  type: 'password-reset' | 'member-invitation' | 'demo-request'
   to: string
   subject: string
   status: MailStatus
